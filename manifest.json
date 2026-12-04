@@ -1,0 +1,12 @@
+{
+  "name": "ESAM BUSINESS",
+  "short_name": "ESAM BUSINESS",
+  "description": "نظام إدارة أعمال ESAM",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f7f7f7",
+  "theme_color": "#111111",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": []
+}

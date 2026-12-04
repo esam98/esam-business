@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="ESAM BUSINESS - نظام إدارة الأعمال">
+  <title>ESAM BUSINESS</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <section class="login-screen" id="loginScreen">
+    <form class="login-card" id="loginForm">
+      <div class="login-brand">E</div>
+      <p class="eyebrow">نظام إدارة الأعمال</p>
+      <h1>ESAM BUSINESS</h1>
+      <p class="muted">سجّل الدخول بحساب المدير للمتابعة.</p>
+      <label>البريد الإلكتروني<input id="loginEmail" type="email" autocomplete="username" required placeholder="name@example.com"></label>
+      <label>كلمة المرور<input id="loginPassword" type="password" autocomplete="current-password" required placeholder="أدخل كلمة المرور"></label>
+      <button class="primary-btn login-submit" id="loginBtn" type="submit">دخول إلى النظام</button>
+      <p id="authMessage" class="auth-message" role="alert"></p>
+      <small>الدخول مخصص لحساب المدير فقط.</small>
+    </form>
+  </section>
+  <div class="app-shell" id="appShell" hidden>
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">E</div>
+        <div><strong>ESAM BUSINESS</strong><small>نظام إدارة الأعمال</small></div>
+      </div>
+      <div class="side-label">القائمة الرئيسية</div>
+      <nav id="mainNav">
+        <button class="nav-link active" data-page="dashboard"><span>▦</span> لوحة التحكم</button>
+        <button class="nav-link" data-page="inventory"><span>▤</span> المخزون</button>
+        <button class="nav-link" data-page="production"><span>⚗</span> التصنيع والحاسبة</button>
+        <button class="nav-link" data-page="sales"><span>↗</span> المبيعات</button>
+        <button class="nav-link" data-page="expenses"><span>−</span> المصروفات</button>
+        <button class="nav-link" data-page="customers"><span>♙</span> العملاء</button>
+        <button class="nav-link" data-page="orders"><span>▣</span> الطلبات</button>
+        <button class="nav-link" data-page="marketing"><span>✧</span> التسويق</button>
+        <button class="nav-link" data-page="reports"><span>▥</span> التقارير</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="mode-chip"><span class="status-dot"></span> وضع تجريبي محلي</div>
+        <button class="nav-link" data-page="settings"><span>⚙</span> الإعدادات</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة">☰</button>
+        <div class="breadcrumb"><span>ESAM BUSINESS</span><b>/</b><strong id="pageTitle">لوحة التحكم</strong></div>
+        <div class="top-actions">
+          <span class="today" id="todayLabel"></span>
+          <div class="user-area"><span id="userEmail"></span><button class="logout-btn" id="logoutBtn" type="button">خروج</button><div class="avatar">E</div></div>
+        </div>
+      </header>
+
+      <section class="page-content">
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow">مساحة عملك في مكان واحد</p>
+            <h1 id="welcomeTitle">صباح الخير 👋</h1>
+            <p class="muted">دي نظرة سريعة على نشاطك التجاري.</p>
+          </div>
+          <button class="primary-btn" id="quickAddBtn">＋ إضافة منتج</button>
+        </div>
+
+        <section class="page active" id="page-dashboard">
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-top"><span>إجمالي المبيعات</span><i>↗</i></div><strong id="statSales">0 ج.س</strong><small>إجمالي المبيعات المسجلة</small></article>
+            <article class="stat-card"><div class="stat-top"><span>صافي الربح التقديري</span><i>◈</i></div><strong id="statProfit">0 ج.س</strong><small>المبيعات ناقص المصروفات والتكلفة</small></article>
+            <article class="stat-card"><div class="stat-top"><span>عدد المنتجات</span><i>▤</i></div><strong id="statProducts">0</strong><small>منتجات في المخزون</small></article>
+            <article class="stat-card"><div class="stat-top"><span>منتجات منخفضة</span><i>!</i></div><strong id="statLow">0</strong><small>تحتاج مراجعة المخزون</small></article>
+          </div>
+          <div class="dashboard-grid">
+            <article class="panel">
+              <div class="panel-heading"><div><h2>نظرة عامة</h2><p>ملخص سريع لحركة العمل</p></div><span class="tag">مباشر محلياً</span></div>
+              <div class="overview-placeholder">
+                <div class="overview-icon">▥</div>
+                <strong>لوحة المتابعة جاهزة</strong>
+                <p>أضف منتجاتك وسجّل المبيعات والمصروفات لتظهر مؤشرات نشاطك هنا.</p>
+                <button class="outline-btn" data-go="inventory">إدارة المخزون</button>
+              </div>
+            </article>
+            <article class="panel">
+              <div class="panel-heading"><div><h2>الوصول السريع</h2><p>أهم المهام اليومية</p></div></div>
+              <div class="quick-links">
+                <button data-go="inventory"><span>＋</span><div><b>إضافة منتج للمخزون</b><small>سجّل عطر أو مادة خام جديدة</small></div><em>←</em></button>
+                <button data-go="production"><span>⚗</span><div><b>حساب تركيبة عطر</b><small>احسب الزيت والكحول والتكلفة</small></div><em>←</em></button>
+                <button data-go="sales"><span>↗</span><div><b>تسجيل عملية بيع</b><small>أضف عملية بيع جديدة</small></div><em>←</em></button>
+                <button data-go="expenses"><span>−</span><div><b>تسجيل مصروف</b><small>تابع مصروفات النشاط</small></div><em>←</em></button>
+              </div>
+            </article>
+          </div>
+          <article class="panel recent-panel">
+            <div class="panel-heading"><div><h2>آخر المنتجات المضافة</h2><p>المنتجات المسجلة في النظام</p></div><button class="text-btn" data-go="inventory">عرض الكل ←</button></div>
+            <div id="recentProducts" class="empty-row">ما في منتجات لسه. ابدأ بإضافة أول منتج.</div>
+          </article>
+        </section>
+
+        <section class="page" id="page-inventory">
+          <div class="section-toolbar"><div><h2>إدارة المخزون</h2><p class="muted">تابع العطور والزيوت والمواد الخام والكميات المتوفرة.</p></div><button class="primary-btn" id="addProductBtn">＋ إضافة منتج</button></div>
+          <div class="panel table-panel">
+            <div class="table-tools"><input id="inventorySearch" type="search" placeholder="ابحث عن منتج..."><span id="inventoryCount" class="muted">0 منتج</span></div>
+            <div class="table-wrap"><table><thead><tr><th>اسم المنتج</th><th>التصنيف</th><th>الكمية</th><th>تكلفة الوحدة</th><th>سعر البيع</th><th>الحالة</th><th></th></tr></thead><tbody id="inventoryRows"></tbody></table></div>
+            <div id="inventoryEmpty" class="empty-row">لا توجد منتجات. اضغط «إضافة منتج» للبدء.</div>
+          </div>
+        </section>
+
+        <section class="page" id="page-production">
+          <div class="section-toolbar"><div><h2>حاسبة تصنيع العطور</h2><p class="muted">احسب كميات الزيت والكحول وتكلفة الإنتاج.</p></div></div>
+          <div class="panel calculator-panel">
+            <div class="form-grid">
+              <label>عدد الزجاجات<input id="calcBottles" type="number" min="1" value="20"></label>
+              <label>حجم الزجاجة (مل)<input id="calcSize" type="number" min="1" value="50"></label>
+              <label>تركيز الزيت (%)<input id="calcConcentration" type="number" min="1" max="100" value="35"></label>
+              <label>سعر مل الزيت (ج.س)<input id="calcOilPrice" type="number" min="0" value="0"></label>
+              <label>سعر مل الكحول (ج.س)<input id="calcAlcoholPrice" type="number" min="0" value="0"></label>
+              <label>تكلفة الزجاجة والتغليف (ج.س)<input id="calcBottleCost" type="number" min="0" value="0"></label>
+            </div>
+            <button class="primary-btn" id="calculateBtn">احسب التركيبة</button>
+            <div class="calc-results" id="calcResults"><div><small>إجمالي الزيت</small><strong>—</strong></div><div><small>إجمالي الكحول</small><strong>—</strong></div><div><small>تكلفة الإنتاج</small><strong>—</strong></div><div><small>تكلفة الزجاجة</small><strong>—</strong></div></div>
+            <p class="hint">الحاسبة تقديرية، ولا تخصم المواد تلقائياً من المخزون في هذه النسخة.</p>
+          </div>
+        </section>
+
+        <section class="page" id="page-sales"><div class="section-toolbar"><div><h2>المبيعات</h2><p class="muted">تسجيل ومتابعة عمليات البيع — سيتم تفعيلها في المرحلة التالية.</p></div></div><div class="panel coming-panel"><b>قسم المبيعات جاهز للتطوير</b><p>المرحلة القادمة: تسجيل البيع، حساب الربح، وتحديث المخزون تلقائياً.</p></div></section>
+        <section class="page" id="page-expenses"><div class="section-toolbar"><div><h2>المصروفات</h2><p class="muted">تسجيل مصروفات النشاط ومتابعتها.</p></div></div><div class="panel coming-panel"><b>قسم المصروفات</b><p>سيتم إضافة سجل المصروفات وربطه بحساب الأرباح في المرحلة التالية.</p></div></section>
+        <section class="page" id="page-customers"><div class="section-toolbar"><div><h2>العملاء</h2><p class="muted">قاعدة بيانات العملاء وسجل مشترياتهم.</p></div></div><div class="panel coming-panel"><b>قسم العملاء</b><p>سيتم إضافة بيانات العملاء وأرقام التواصل وسجل التعاملات.</p></div></section>
+        <section class="page" id="page-orders"><div class="section-toolbar"><div><h2>الطلبات</h2><p class="muted">متابعة حالة الطلبات من الاستلام حتى التسليم.</p></div></div><div class="panel coming-panel"><b>قسم الطلبات</b><p>سيتم بناء دورة الطلبات وحالات التجهيز والتوصيل.</p></div></section>
+        <section class="page" id="page-marketing"><div class="section-toolbar"><div><h2>التسويق والمحتوى</h2><p class="muted">مساحة لتنظيم أفكار الحملات ومحتوى العطور.</p></div></div><div class="panel coming-panel"><b>قسم التسويق</b><p>سيتم إضافة قوالب المحتوى، وصف المنتجات، وأرشيف الحملات.</p></div></section>
+        <section class="page" id="page-reports"><div class="section-toolbar"><div><h2>التقارير</h2><p class="muted">تقارير الأداء والمبيعات والمخزون.</p></div></div><div class="panel coming-panel"><b>قسم التقارير</b><p>سيتم تفعيله بعد بناء المبيعات والمصروفات حتى تكون الأرقام دقيقة.</p></div></section>
+        <section class="page" id="page-settings"><div class="section-toolbar"><div><h2>الإعدادات</h2><p class="muted">إعدادات النظام والبيانات.</p></div></div><div class="panel settings-panel"><b>إعدادات النسخة التجريبية</b><p>البيانات حالياً محفوظة في المتصفح على نفس الجهاز فقط.</p><button class="outline-btn danger-btn" id="clearDataBtn">مسح بيانات التجربة</button></div></section>
+
+        <footer>ESAM BUSINESS <span>© 2026 — النسخة التجريبية الأولى</span></footer>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="productDialog">
+    <form method="dialog" id="productForm">
+      <div class="dialog-head"><div><h2>إضافة منتج</h2><p>أدخل بيانات المنتج في المخزون.</p></div><button type="button" class="close-btn" id="closeDialog">×</button></div>
+      <div class="form-grid">
+        <label>اسم المنتج<input id="productName" required maxlength="70" placeholder="مثلاً: Wild Colt"></label>
+        <label>التصنيف<select id="productCategory"><option>عطر</option><option>زيت عطري</option><option>كحول</option><option>زجاجات وتغليف</option><option>مواد خام أخرى</option></select></label>
+        <label>الكمية المتوفرة<input id="productQty" type="number" min="0" step="0.01" required placeholder="مثلاً: 100"></label>
+        <label>تكلفة الوحدة (ج.س)<input id="productCost" type="number" min="0" step="0.01" value="0"></label>
+        <label>سعر البيع (ج.س)<input id="productPrice" type="number" min="0" step="0.01" value="0"></label>
+        <label>حد التنبيه للمخزون<input id="productLimit" type="number" min="0" step="0.01" value="5"></label>
+      </div>
+      <div class="dialog-actions"><button type="button" class="outline-btn" id="cancelDialog">إلغاء</button><button type="submit" class="primary-btn">حفظ المنتج</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
